@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herramientas de IA para el Aprendizaje - NOVASERVITEC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4A90E2', // Azul del logo
+                        'secondary': '#E74C3C', // Rojo del logo
+                        'dark': '#2C3E50',
+                        'light': '#ECF0F1'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .section-hidden { display: none; }
+        .question-card { transition: all 0.3s ease; }
+        .question-card:hover { transform: translateY(-2px); }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 min-h-screen">
+    <script>
+        // Dark mode detection
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+    </script>
+
+    <!-- Header -->
+    <header class="bg-primary text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="text-center">
+                <h1 class="text-3xl font-bold mb-2">HERRAMIENTAS DE INTELIGENCIA ARTIFICIAL</h1>
+                <p class="text-xl opacity-90">Para el Aprendizaje de los Estudiantes</p>
+                <p class="text-sm opacity-75 mt-2">El poder de la tecnología aplicada a la educación superior</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center py-4 space-x-2 space-y-2 md:space-y-0">
+                <button onclick="showSection('introduccion')" class="nav-btn bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors text-sm md:text-base">
+                    Introducción
+                </button>
+                <button onclick="showSection('herramientas')" class="nav-btn bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm md:text-base">
+                    Herramientas
+                </button>
+                <button onclick="showSection('casos')" class="nav-btn bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm md:text-base">
+                    Casos Prácticos
+                </button>
+                <button onclick="showSection('practica')" class="nav-btn bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm md:text-base">
+                    Práctica
+                </button>
+                <button onclick="showSection('examen')" class="nav-btn bg-secondary text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors text-sm md:text-base">
+                    Examen
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+
+        <!-- Introducción Section -->
+        <section id="introduccion" class="section fade-in">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-6">Introducción</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                    La incorporación de la Inteligencia Artificial (IA) en las carreras administrativas, bancarias y contables ha revolucionado la forma en que los estudiantes analizan datos financieros, toman decisiones empresariales y optimizan procesos de negocio.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-6 mt-8">
+                    <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-primary mb-4">Beneficios Clave</h3>
+                        <ul class="space-y-2 text-gray-700 dark:text-gray-300">
+                            <li class="flex items-start"><span class="text-primary mr-2">•</span>Análisis automatizado de estados financieros</li>
+                            <li class="flex items-start"><span class="text-primary mr-2">•</span>Predicción de tendencias del mercado</li>
+                            <li class="flex items-start"><span class="text-primary mr-2">•</span>Optimización de procesos administrativos</li>
+                            <li class="flex items-start"><span class="text-primary mr-2">•</span>Apoyo en investigación de mercados</li>
+                        </ul>
+                    </div>
+                    <div class="bg-red-50 dark:bg-red-900/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-secondary mb-4">Aplicaciones Universitarias</h3>
+                        <ul class="space-y-2 text-gray-700 dark:text-gray-300">
+                            <li class="flex items-start"><span class="text-secondary mr-2">•</span>Análisis de casos de estudio empresariales</li>
+                            <li class="flex items-start"><span class="text-secondary mr-2">•</span>Elaboración de planes de negocio</li>
+                            <li class="flex items-start"><span class="text-secondary mr-2">•</span>Investigación de mercados automatizada</li>
+                            <li class="flex items-start"><span class="text-secondary mr-2">•</span>Creación de informes financieros</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-gradient-to-r from-primary to-secondary text-white p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-3">Objetivos del Curso</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold mb-2">General:</h4>
+                            <p class="text-sm opacity-90">Dominar las herramientas de IA para potenciar el aprendizaje universitario y la investigación académica.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2">Específicos:</h4>
+                            <ul class="text-sm space-y-1 opacity-90">
+                                <li>• Identificar herramientas especializadas</li>
+                                <li>• Aplicar IA en investigación</li>
+                                <li>• Desarrollar competencias digitales avanzadas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Herramientas Section -->
+        <section id="herramientas" class="section section-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-6">Herramientas de IA Especializadas</h2>
+                
+                <div class="grid gap-6">
+                    <!-- ChatGPT -->
+                    <div class="border-l-4 border-primary bg-blue-50 dark:bg-blue-900/20 p-6 rounded-r-lg">
+                        <h3 class="text-xl font-semibold text-primary mb-3">1. ChatGPT & Claude (Procesamiento de Lenguaje)</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Asistentes avanzados para análisis financiero, investigación de mercados y redacción de informes empresariales.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Aplicaciones Empresariales:</h4>
+                                <ul class="text-sm space-y-1 text-gray-600 dark:text-gray-400">
+                                    <li>• Análisis de estados financieros</li>
+                                    <li>• Elaboración de planes de negocio</li>
+                                    <li>• Investigación de mercado automatizada</li>
+                                    <li>• Redacción de informes ejecutivos</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Ejemplo Práctico:</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 bg-white dark:bg-gray-700 p-3 rounded italic">
+                                    "Analiza estos estados financieros y genera un informe de recomendaciones para mejorar la rentabilidad"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Perplexity AI -->
+                    <div class="border-l-4 border-green-500 bg-green-50 dark:bg-green-900/20 p-6 rounded-r-lg">
+                        <h3 class="text-xl font-semibold text-green-600 mb-3">2. Perplexity AI (Investigación Académica)</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Motor de búsqueda inteligente con fuentes verificadas para investigación universitaria.
+                        </p>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Para Tesis y Proyectos:</h4>
+                            <ul class="text-sm space-y-2 text-gray-600 dark:text-gray-400">
+                                <li>• Búsqueda de fuentes primarias y secundarias</li>
+                                <li>• Estado del arte automatizado</li>
+                                <li>• Verificación de datos estadísticos</li>
+                                <li>• Seguimiento de tendencias de investigación</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Herramientas de Creación Visual -->
+                    <div class="border-l-4 border-purple-500 bg-purple-50 dark:bg-purple-900/20 p-6 rounded-r-lg">
+                        <h3 class="text-xl font-semibold text-purple-600 mb-3">3. DALL-E, Midjourney & Leonardo AI (Visualización)</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Generación de contenido visual para presentaciones académicas y publicaciones científicas.
+                        </p>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded-lg">
+                                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Administración</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Organigramas, flujos de procesos, infografías empresariales</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded-lg">
+                                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Contabilidad</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Esquemas contables, gráficos financieros, ciclos contables</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded-lg">
+                                <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Finanzas</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Análisis de mercados, visualización de datos financieros</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Herramientas Especializadas -->
+                    <div class="border-l-4 border-orange-500 bg-orange-50 dark:bg-orange-900/20 p-6 rounded-r-lg">
+                        <h3 class="text-xl font-semibold text-orange-600 mb-3">4. Herramientas Especializadas</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-3 text-gray-800 dark:text-gray-200">Análisis de Datos:</h4>
+                                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                                    <li><strong>GitHub Copilot:</strong> Programación asistida</li>
+                                    <li><strong>Tableau AI:</strong> Visualización de datos</li>
+                                    <li><strong>DataRobot:</strong> Machine Learning automatizado</li>
+                                    <li><strong>Wolfram Alpha:</strong> Cálculos científicos</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-3 text-gray-800 dark:text-gray-200">Productividad Académica:</h4>
+                                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                                    <li><strong>Notion AI:</strong> Organización de investigación</li>
+                                    <li><strong>Grammarly:</strong> Corrección académica avanzada</li>
+                                    <li><strong>Mendeley:</strong> Gestión de referencias con IA</li>
+                                    <li><strong>Otter.ai:</strong> Transcripción de entrevistas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Casos Prácticos Section -->
+        <section id="casos" class="section section-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-6">Casos Prácticos Universitarios</h2>
+                
+                <div class="space-y-8">
+                    <!-- Caso 1 -->
+                    <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold mb-4">Caso 1: Tesis en Administración Bancaria</h3>
+                        <p class="mb-4 opacity-90">
+                            Carlos, estudiante de Administración Bancaria, desarrolla su tesis sobre "Impacto de las Fintech en la inclusión financiera en el Perú".
+                        </p>
+                        
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4 mb-4">
+                            <h4 class="font-semibold mb-2">Proceso con IA:</h4>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <h5 class="font-semibold mb-2">1. Investigación de Mercado:</h5>
+                                    <ul class="space-y-1 opacity-90">
+                                        <li>• Perplexity AI: Análisis del sector fintech</li>
+                                        <li>• ChatGPT: Procesamiento de datos estadísticos</li>
+                                        <li>• Claude: Análisis de regulaciones bancarias</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold mb-2">2. Análisis Financiero:</h5>
+                                    <ul class="space-y-1 opacity-90">
+                                        <li>• IA analiza estados financieros</li>
+                                        <li>• Genera modelos predictivos</li>
+                                        <li>• Crea visualizaciones de datos</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                            <h4 class="font-semibold mb-2">Resultados Obtenidos:</h4>
+                            <ul class="text-sm space-y-1 opacity-90">
+                                <li>• Análisis de 25 fintech peruanas en 2 semanas vs 2 meses</li>
+                                <li>• Identificación de 12 factores clave de inclusión financiera</li>
+                                <li>• Creación de dashboard interactivo con indicadores</li>
+                                <li>• Propuesta de modelo de negocio validada por expertos</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Caso 2 -->
+                    <div class="bg-gradient-to-r from-green-500 to-blue-600 text-white p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold mb-4">Caso 2: Plan de Negocio en Administración de Empresas</h3>
+                        <p class="mb-4 opacity-90">
+                            Ana, estudiante de Administración de Empresas, crea un plan de negocio para una startup de delivery de productos orgánicos.
+                        </p>
+                        
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4 mb-4">
+                            <h4 class="font-semibold mb-2">Desarrollo con IA:</h4>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <h5 class="font-semibold mb-2">1. Investigación de Mercado:</h5>
+                                    <ul class="space-y-1 opacity-90">
+                                        <li>• Perplexity AI: Análisis de competencia</li>
+                                        <li>• ChatGPT: Segmentación de mercado</li>
+                                        <li>• Claude: Análisis FODA automatizado</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold mb-2">2. Proyecciones Financieras:</h5>
+                                    <ul class="space-y-1 opacity-90">
+                                        <li>• IA genera modelos financieros</li>
+                                        <li>• Proyecciones de flujo de caja</li>
+                                        <li>• Análisis de punto de equilibrio</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                            <h4 class="font-semibold mb-2">Resultados Alcanzados:</h4>
+                            <ul class="text-sm space-y-1 opacity-90">
+                                <li>• Plan de negocio completo desarrollado en 1 mes vs 3 meses</li>
+                                <li>• Análisis de 15 competidores directos e indirectos</li>
+                                <li>• Presentación ejecutiva con visualizaciones atractivas</li>
+                                <li>• Inversión inicial conseguida por $25,000</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Ejemplos Adicionales por Carrera -->
+                    <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Ejemplos por Carrera Universitaria</h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white dark:bg-gray-600 p-4 rounded-lg">
+                                <h4 class="font-semibold text-primary mb-2">Contabilidad</h4>
+                                <ul class="text-sm space-y-1 text-gray-600 dark:text-gray-300">
+                                    <li>• Análisis automatizado de ratios financieros</li>
+                                    <li>• Detección de irregularidades contables</li>
+                                    <li>• Generación de reportes NIIF</li>
+                                    <li>• Auditoría asistida por IA</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white dark:bg-gray-600 p-4 rounded-lg">
+                                <h4 class="font-semibold text-primary mb-2">Administración Bancaria</h4>
+                                <ul class="text-sm space-y-1 text-gray-600 dark:text-gray-300">
+                                    <li>• Evaluación de riesgo crediticio</li>
+                                    <li>• Análisis de portafolios de inversión</li>
+                                    <li>• Estudios de mercado financiero</li>
+                                    <li>• Modelado de productos bancarios</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white dark:bg-gray-600 p-4 rounded-lg">
+                                <h4 class="font-semibold text-primary mb-2">Marketing</h4>
+                                <ul class="text-sm space-y-1 text-gray-600 dark:text-gray-300">
+                                    <li>• Segmentación automática de clientes</li>
+                                    <li>• Análisis de comportamiento del consumidor</li>
+                                    <li>• Optimización de campañas publicitarias</li>
+                                    <li>• Predicción de tendencias de mercado</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Práctica Section -->
+        <section id="practica" class="section section-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-6">Ejercicios Prácticos</h2>
+                
+                <div class="space-y-6">
+                    <!-- Ejercicio 1 -->
+                    <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-primary mb-4">Ejercicio 1: Análisis Financiero con IA</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Practica el análisis de estados financieros usando IA. Utiliza ChatGPT para analizar datos financieros de una empresa.
+                        </p>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-3 text-gray-800 dark:text-gray-200">Prompt sugerido para ChatGPT:</h4>
+                            <div class="bg-gray-100 dark:bg-gray-600 p-3 rounded text-sm font-mono text-gray-700 dark:text-gray-300">
+                                "Actúa como un analista financiero experto. Analiza estos datos financieros y proporciona: 1) Análisis de liquidez y solvencia, 2) Ratios de rentabilidad, 3) Tendencias identificadas, 4) Recomendaciones estratégicas, 5) Riesgos potenciales"
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Datos financieros utilizados:</label>
+                            <textarea class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg text-base bg-white dark:bg-gray-700 text-gray-900 dark:text-white" rows="4" placeholder="Ej: Ventas 2023: $2,500,000, Activo corriente: $800,000, Pasivo corriente: $400,000..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio 2 -->
+                    <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-green-600 mb-4">Ejercicio 2: Plan de Negocio con IA</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Utiliza ChatGPT para desarrollar las secciones básicas de un plan de negocio para una empresa de tu elección.
+                        </p>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-3 text-gray-800 dark:text-gray-200">Prompt sugerido:</h4>
+                            <div class="bg-gray-100 dark:bg-gray-600 p-3 rounded text-sm font-mono text-gray-700 dark:text-gray-300">
+                                "Actúa como consultor empresarial. Ayúdame a crear un plan de negocio para [tipo de empresa] incluyendo: 1) Análisis de mercado, 2) Modelo de negocio, 3) Análisis FODA, 4) Proyecciones financieras básicas, 5) Estrategias de marketing"
+                            </div>
+                        </div>
+                        <div class="mt-4 grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Tipo de empresa:</label>
+                                <input type="text" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg text-base bg-white dark:bg-gray-700 text-gray-900 dark:text-white" placeholder="Ej: Tienda online de ropa sostenible">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Mercado objetivo:</label>
+                                <input type="text" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg text-base bg-white dark:bg-gray-700 text-gray-900 dark:text-white" placeholder="Ej: Jóvenes profesionales 25-35 años">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio 3 -->
+                    <div class="bg-purple-50 dark:bg-purple-900/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-purple-600 mb-4">Ejercicio 3: Investigación de Mercado con IA</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Utiliza Perplexity AI para realizar un estudio de mercado rápido sobre un producto o servicio específico.
+                        </p>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-3 text-gray-800 dark:text-gray-200">Pasos del ejercicio:</h4>
+                            <ol class="list-decimal list-inside space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                                <li>Buscar "mercado de [tu producto] en Perú 2024" en Perplexity AI</li>
+                                <li>Solicitar análisis de competencia directa e indirecta</li>
+                                <li>Identificar tendencias de consumo y precios</li>
+                                <li>Pedir proyecciones de crecimiento del sector</li>
+                                <li>Generar conclusiones y oportunidades de negocio</li>
+                            </ol>
+                            <div class="mt-4 bg-gray-100 dark:bg-gray-600 p-3 rounded text-sm">
+                                <strong>Prompt ejemplo:</strong> "Analiza el mercado de aplicaciones de delivery de comida en Lima, Perú. Include: tamaño del mercado, principales competidores, tendencias de crecimiento, oportunidades y desafíos."
+                            </div>
+                        </div>
+                        <div class="mt-4 grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Producto/Servicio a investigar:</label>
+                                <input type="text" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg text-base bg-white dark:bg-gray-700 text-gray-900 dark:text-white" placeholder="Ej: Aplicación de finanzas personales">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Principales hallazgos:</label>
+                                <textarea class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg text-base bg-white dark:bg-gray-700 text-gray-900 dark:text-white" rows="3" placeholder="Resume los hallazgos más importantes..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Examen Section -->
+        <section id="examen" class="section section-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-6">Evaluación de Conocimientos</h2>
+                <p class="text-gray-600 dark:text-gray-300 mb-6">Responde las siguientes 20 preguntas para evaluar tu comprensión sobre las herramientas de IA en el aprendizaje universitario.</p>
+                
+                <div id="quiz-container" class="space-y-6">
+                    <!-- Las preguntas se generarán dinámicamente -->
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <button onclick="submitQuiz()" id="submit-btn" class="bg-secondary text-white px-8 py-3 rounded-lg hover:bg-red-600 transition-colors font-semibold">
+                        Finalizar Examen
+                    </button>
+                </div>
+
+                <!-- Resultados -->
+                <div id="quiz-results" class="hidden mt-8 p-6 rounded-lg">
+                    <!-- Los resultados se mostrarán aquí -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8 mt-16">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold mb-3 text-primary">💡 "La inteligencia artificial no reemplaza el pensamiento humano, lo potencia"</h3>
+                <p class="text-gray-300 max-w-2xl mx-auto">
+                    El futuro pertenece a quienes combinan la creatividad humana con el poder de la tecnología. 
+                    Cada herramienta de IA que domines hoy será una ventaja competitiva mañana.
+                </p>
+            </div>
+            <div class="border-t border-gray-600 pt-6">
+                <p class="text-gray-400">
+                    <strong>INSTRUCTOR: GUNAR CASTRO IÑIGO - NOVASERVITEC 2025</strong>
+                </p>
+                <p class="text-sm text-gray-500 mt-2">
+                    Formando profesionales digitalmente competentes para el futuro
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.add('section-hidden');
+                section.classList.remove('fade-in');
+            });
+            
+            // Update navigation buttons
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white', 'bg-secondary');
+                btn.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300');
+            });
+            
+            // Show selected section
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.remove('section-hidden');
+                selectedSection.classList.add('fade-in');
+            }
+            
+            // Update active navigation button
+            const activeBtn = event?.target || document.querySelector(`[onclick="showSection('${sectionId}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300');
+                if (sectionId === 'examen') {
+                    activeBtn.classList.add('bg-secondary', 'text-white');
+                } else {
+                    activeBtn.classList.add('bg-primary', 'text-white');
+                }
+            }
+        }
+
+        // Quiz data
+        const quizData = [
+            {
+                question: "¿Cuál es el principal beneficio de usar IA en la educación universitaria?",
+                options: ["Reemplazar a los profesores", "Personalizar el aprendizaje y potenciar habilidades", "Hacer trampa en los exámenes"],
+                correct: 1
+            },
+            {
+                question: "¿Qué herramienta es más adecuada para análisis de papers científicos?",
+                options: ["DALL-E", "ChatGPT/Claude", "Canva AI"],
+                correct: 1
+            },
+            {
+                question: "Perplexity AI se caracteriza por:",
+                options: ["Generar imágenes", "Proporcionar información con fuentes verificadas", "Crear música"],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es una aplicación correcta de IA en análisis financiero?",
+                options: ["Reemplazar completamente al analista", "Automatizar cálculo de ratios y detectar tendencias", "Tomar decisiones de inversión sin supervisión"],
+                correct: 1
+            },
+            {
+                question: "GitHub Copilot es una herramienta útil para:",
+                options: ["Diseño gráfico", "Programación asistida", "Análisis estadístico"],
+                correct: 1
+            },
+            {
+                question: "¿Qué ventaja ofrece la IA en la redacción académica?",
+                options: ["Elimina la necesidad de pensar", "Mejora la estructura y claridad del contenido", "Garantiza plagios no detectados"],
+                correct: 1
+            },
+            {
+                question: "Las herramientas de generación de imágenes como DALL-E son útiles para:",
+                options: ["Crear contenido visual educativo y diagramas", "Reemplazar la fotografía completamente", "Solo entretenimiento"],
+                correct: 0
+            },
+            {
+                question: "¿Cuál es un uso ético de la IA en investigación universitaria?",
+                options: ["Generar datos falsos", "Acelerar el análisis bibliográfico", "Crear citas ficticias"],
+                correct: 1
+            },
+            {
+                question: "Notion AI ayuda principalmente en:",
+                options: ["Generación de imágenes", "Organización de investigación y notas", "Programación"],
+                correct: 1
+            },
+            {
+                question: "¿Qué característica es importante al usar IA para marcos teóricos?",
+                options: ["Copiar directamente los resultados", "Verificar y citar las fuentes apropiadamente", "No revisar el contenido generado"],
+                correct: 1
+            },
+            {
+                question: "Grammarly es especialmente útil para:",
+                options: ["Crear gráficos", "Corrección y mejora de escritura académica", "Análisis de datos"],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es una limitación que debemos considerar al usar IA?",
+                options: ["Es 100% confiable siempre", "Requiere verificación y pensamiento crítico del usuario", "No tiene limitaciones"],
+                correct: 1
+            },
+            {
+                question: "Wolfram Alpha es especialmente útil para:",
+                options: ["Redes sociales", "Cálculos científicos y matemáticos complejos", "Diseño web"],
+                correct: 1
+            },
+            {
+                question: "¿Qué beneficio aporta la IA en presentaciones académicas?",
+                options: ["Elimina la necesidad de prepararse", "Facilita la creación de contenido visual atractivo", "Garantiza mejores calificaciones"],
+                correct: 1
+            },
+            {
+                question: "Otter.ai es útil principalmente para:",
+                options: ["Edición de imágenes", "Transcripción de entrevistas y conferencias", "Análisis financiero"],
+                correct: 1
+            },
+            {
+                question: "En el análisis de estados financieros, la IA es más útil para:",
+                options: ["Reemplazar al contador público", "Automatizar cálculos y identificar patrones", "Firmar dictámenes de auditoría"],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es la mejor práctica para usar IA en planes de negocio?",
+                options: ["Copiar directamente el plan generado", "Usar IA para estructura base y personalizar con investigación propia", "No validar las proyecciones financieras"],
+                correct: 1
+            },
+            {
+                question: "¿Qué habilidad desarrolla el uso adecuado de IA en estudiantes?",
+                options: ["Dependencia tecnológica", "Pensamiento crítico y competencias digitales", "Pereza intelectual"],
+                correct: 1
+            },
+            {
+                question: "Mendeley con IA ayuda en:",
+                options: ["Creación de música", "Gestión de referencias bibliográficas", "Diseño arquitectónico"],
+                correct: 1
+            },
+            {
+                question: "¿Cuál debe ser la actitud del estudiante universitario hacia la IA?",
+                options: ["Rechazo total", "Adopción crítica y uso ético como herramienta de apoyo", "Dependencia absoluta"],
+                correct: 1
+            }
+        ];
+
+        // Generate quiz questions
+        function generateQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            
+            quizData.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-card bg-gray-50 dark:bg-gray-700 p-6 rounded-lg shadow-sm';
+                questionDiv.innerHTML = `
+                    <h3 class="font-semibold text-gray-800 dark:text-white mb-4">${index + 1}. ${q.question}</h3>
+                    <div class="space-y-3">
+                        ${q.options.map((option, optIndex) => `
+                            <label class="flex items-center space-x-3 cursor-pointer hover:bg-white dark:hover:bg-gray-600 p-2 rounded transition-colors">
+                                <input type="radio" name="q${index}" value="${optIndex}" class="text-primary">
+                                <span class="text-gray-700 dark:text-gray-300">${option}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        // Submit quiz and show results
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = quizData.length;
+            const answers = [];
+            
+            quizData.forEach((q, index) => {
+                const selectedAnswer = document.querySelector(`input[name="q${index}"]:checked`);
+                if (selectedAnswer) {
+                    const answerValue = parseInt(selectedAnswer.value);
+                    answers.push(answerValue);
+                    if (answerValue === q.correct) {
+                        score++;
+                    }
+                } else {
+                    answers.push(-1); // No answer
+                }
+            });
+            
+            const percentage = Math.round((score / totalQuestions) * 100);
+            const resultsContainer = document.getElementById('quiz-results');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            // Determine grade and message
+            let grade, message, bgColor;
+            if (percentage >= 90) {
+                grade = "A";
+                message = "¡Excelente! Dominas perfectamente las herramientas de IA para el aprendizaje.";
+                bgColor = "bg-green-100 dark:bg-green-900/30 border-green-500";
+            } else if (percentage >= 80) {
+                grade = "B";
+                message = "¡Muy bien! Tienes un buen conocimiento de las herramientas de IA.";
+                bgColor = "bg-blue-100 dark:bg-blue-900/30 border-blue-500";
+            } else if (percentage >= 70) {
+                grade = "C";
+                message = "Bien. Conoces las bases, pero puedes profundizar más en el tema.";
+                bgColor = "bg-yellow-100 dark:bg-yellow-900/30 border-yellow-500";
+            } else {
+                grade = "D";
+                message = "Necesitas estudiar más el contenido. Te recomendamos revisar las secciones anteriores.";
+                bgColor = "bg-red-100 dark:bg-red-900/30 border-red-500";
+            }
+            
+            resultsContainer.className = `mt-8 p-6 rounded-lg border-2 ${bgColor}`;
+            resultsContainer.innerHTML = `
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-2">Resultados del Examen</h3>
+                    <div class="text-4xl font-bold text-primary mb-2">${grade}</div>
+                    <p class="text-xl font-semibold text-gray-700 dark:text-gray-300">${score}/${totalQuestions} correctas (${percentage}%)</p>
+                    <p class="text-gray-600 dark:text-gray-400 mt-2">${message}</p>
+                </div>
+                
+                <div class="mt-6">
+                    <h4 class="font-semibold text-gray-800 dark:text-white mb-4">Revisión de Respuestas:</h4>
+                    <div class="space-y-3 max-h-96 overflow-y-auto">
+                        ${quizData.map((q, index) => {
+                            const userAnswer = answers[index];
+                            const isCorrect = userAnswer === q.correct;
+                            const answered = userAnswer !== -1;
+                            
+                            return `
+                                <div class="p-3 rounded-lg ${isCorrect ? 'bg-green-50 dark:bg-green-900/20' : 'bg-red-50 dark:bg-red-900/20'}">
+                                    <p class="font-medium text-sm text-gray-800 dark:text-gray-200">${index + 1}. ${q.question}</p>
+                                    <p class="text-sm mt-1">
+                                        <span class="text-green-600 dark:text-green-400">Correcta:</span> ${q.options[q.correct]}
+                                    </p>
+                                    ${answered ? `
+                                        <p class="text-sm">
+                                            <span class="${isCorrect ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}">Tu respuesta:</span> ${q.options[userAnswer]}
+                                        </p>
+                                    ` : '<p class="text-sm text-gray-500">No respondiste</p>'}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+                
+                <div class="mt-6 text-center">
+                    <button onclick="retakeQuiz()" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition-colors mr-4">
+                        Volver a Intentar
+                    </button>
+                    <button onclick="showSection('introduccion')" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                        Volver al Inicio
+                    </button>
+                </div>
+            `;
+            
+            resultsContainer.classList.remove('hidden');
+            submitBtn.style.display = 'none';
+            
+            // Scroll to results
+            resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Retake quiz
+        function retakeQuiz() {
+            const resultsContainer = document.getElementById('quiz-results');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            resultsContainer.classList.add('hidden');
+            submitBtn.style.display = 'inline-block';
+            
+            // Clear all radio buttons
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.checked = false;
+            });
+            
+            // Scroll to top of quiz
+            document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Initialize quiz when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            generateQuiz();
+        });
+    </script>
+
+</body>
+</html>
